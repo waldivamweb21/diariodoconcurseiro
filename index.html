@@ -6,28 +6,56 @@
   <title>Diário do Concurseiro</title>
   <meta name="theme-color" content="#1f6f4a">
   <meta name="apple-mobile-web-app-title" content="Concurseiro">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('tema');
+        if (t !== 'dark' && t !== 'light') t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-bs-theme', t);
+      } catch (e) {}
+    })();
+  </script>
   <link rel="manifest" href="manifest.json">
   <link rel="icon" href="icon-192.png">
   <link rel="apple-touch-icon" href="icon-192.png">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
+<body data-view="diario">
   <header class="topo">
     <div class="container-xxl d-flex align-items-center gap-2 py-2">
-      <div class="flex-grow-1">
+      <button id="btnMenu" type="button" class="btn btn-sm btn-outline-secondary d-lg-none"
+              aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">
+        <span class="hamb" aria-hidden="true"></span>
+      </button>
+      <div class="flex-grow-1 min-w-0">
         <h1 class="h5 mb-0">Diário do Concurseiro</h1>
-        <div class="small text-body-secondary">Análise de como está fluindo os estudos</div>
+        <div class="small text-body-secondary d-none d-sm-block">Análise de como está fluindo os estudos</div>
       </div>
-      <button id="btnInstall" class="btn btn-sm btn-outline-secondary d-none">Instalar</button>
-      <button id="btnExport" class="btn btn-sm btn-outline-secondary" title="Baixar cópia dos dados">Backup</button>
-      <label class="btn btn-sm btn-outline-secondary mb-0" title="Restaurar cópia dos dados">
-        Restaurar <input id="fileImport" type="file" accept="application/json" hidden>
-      </label>
+      <div id="menuFundo" class="menu-fundo"></div>
+      <nav id="menu" class="menu" aria-label="Menu principal">
+        <div class="menu-topo d-lg-none">
+          <strong>Menu</strong>
+          <button id="btnFecharMenu" type="button" class="btn btn-sm btn-outline-secondary" aria-label="Fechar menu">Fechar</button>
+        </div>
+        <div class="menu-abas">
+          <button type="button" class="aba ativa" data-view="diario" aria-current="page">Diário</button>
+          <button type="button" class="aba" data-view="dashboard">Dashboard</button>
+        </div>
+        <div class="menu-acoes">
+          <button id="btnTema" type="button" class="btn btn-sm btn-outline-secondary">Modo escuro</button>
+          <button id="btnInstall" type="button" class="btn btn-sm btn-outline-secondary d-none">Instalar</button>
+          <button id="btnExport" type="button" class="btn btn-sm btn-outline-secondary" title="Baixar cópia dos dados">Backup</button>
+          <label class="btn btn-sm btn-outline-secondary mb-0" title="Restaurar cópia dos dados">
+            Restaurar <input id="fileImport" type="file" accept="application/json" hidden>
+          </label>
+        </div>
+      </nav>
     </div>
   </header>
 
   <main class="container-xxl py-3 pb-5 mb-4">
+    <div id="viewDiario">
     <div class="row g-3">
       <section id="sec-cal" class="col-lg-5">
         <div class="cartao">
@@ -123,6 +151,63 @@
           <div id="aviso" class="small text-danger mt-2 text-end" role="alert"></div>
         </div>
       </section>
+    </div>
+    </div>
+
+    <div id="viewDash" class="d-none">
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+        <h2 class="h5 mb-0">Dashboard</h2>
+        <div id="dashPeriodo" class="btn-group" role="group" aria-label="Período">
+          <button type="button" class="btn btn-sm btn-outline-secondary ativo" data-p="7">7 dias</button>
+          <button type="button" class="btn btn-sm btn-outline-secondary" data-p="30">30 dias</button>
+        </div>
+      </div>
+
+      <div id="dashVazio" class="cartao text-center d-none">
+        <p class="mb-1">Ainda não há anotações para mostrar.</p>
+        <p class="small text-body-secondary">Escreva a folha de hoje no Diário e volte aqui.</p>
+        <button id="btnVazioIr" type="button" class="btn btn-success btn-sm">Ir para o Diário</button>
+      </div>
+
+      <div id="dashConteudo">
+        <div id="kpis" class="row g-2 mb-3"></div>
+        <div class="row g-3">
+          <div class="col-lg-6">
+            <div class="cartao h-100">
+              <div class="rotulo mb-2">Tempo estudado por dia</div>
+              <div id="gHoras"></div>
+              <p id="gHorasNota" class="small text-body-secondary mt-2 mb-0"></p>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="cartao h-100">
+              <div class="rotulo mb-2">Fluxo por dia</div>
+              <div id="gFluxo"></div>
+              <p class="small text-body-secondary mt-2 mb-0">1 = travado, 5 = ótimo. Dias sem fluxo marcado ficam vazios.</p>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="cartao h-100">
+              <div class="rotulo mb-2">Situação dos dias</div>
+              <div id="gStatus"></div>
+              <div id="gStatusLegenda" class="small mt-2 d-flex flex-wrap gap-3"></div>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="cartao h-100">
+              <div class="rotulo mb-2">Média de tempo por dia da semana (todos os registros)</div>
+              <div id="gSemana"></div>
+              <p id="gSemanaNota" class="small text-body-secondary mt-2 mb-0"></p>
+            </div>
+          </div>
+          <div class="col-12">
+            <div class="cartao">
+              <div class="rotulo mb-2">O que travou recentemente</div>
+              <div id="listaTravou"></div>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </main>
 

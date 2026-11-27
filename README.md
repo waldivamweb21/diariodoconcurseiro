@@ -20,8 +20,10 @@ Um diário de estudos para anotar o que você fez em cada dia e analisar, no fim
 - **Análise do fim do dia:** três campos, "o que rendeu", "o que travou" e "amanhã".
 - **Resumo do mês:** quantidade de dias de cada cor, fluxo médio e sequência de dias seguidos.
 - **Últimos 7 dias:** lista com o que foi feito, o fluxo e a análise de cada dia.
+- **Dashboard:** tela com gráficos de tempo estudado por dia, fluxo por dia, situação dos dias (feito, em andamento, não fez, descanso), média por dia da semana e os últimos pontos em que você travou. Dá para ver os últimos 7 ou 30 dias.
+- **Menu:** no celular, o botão de três linhas (hambúrguer) abre o menu com Diário, Dashboard, modo escuro, Backup e Restaurar. No computador, as abas ficam no topo.
 - **Backup e restauração:** baixa e carrega um arquivo `.json` com todas as anotações.
-- **Tema claro ou escuro**, seguindo o do aparelho.
+- **Tema claro ou escuro:** botão no topo para alternar. Sem escolha sua, segue o tema do aparelho.
 - **Funciona offline** depois da primeira abertura.
 
 ## Instalar no Android
@@ -45,7 +47,7 @@ As anotações ficam **somente no aparelho** em que você escreveu (no navegador
 
 ### Atualizar depois
 
-Ao mudar qualquer arquivo, troque o nome da versão na primeira linha do `sw.js` (por exemplo, de `diariodoconcurseiro-mobile-v1-2` para `diariodoconcurseiro-mobile-v1-3`). Sem isso, o celular continua mostrando a versão antiga guardada no cache.
+Ao mudar qualquer arquivo, troque o nome da versão na primeira linha do `sw.js` (por exemplo, de `diariodoconcurseiro-mobile-v1-5` para `diariodoconcurseiro-mobile-v1-6`). Sem isso, o celular continua mostrando a versão antiga guardada no cache.
 
 ## Arquivos do projeto
 
