@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Diário de Estudos</title>
+  <meta name="theme-color" content="#1f6f4a">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topo">
+    <div class="container-xxl d-flex align-items-center gap-2 py-2">
+      <div class="flex-grow-1">
+        <h1 class="h5 mb-0">Análise de como está fluindo os estudos</h1>
+        <div class="small text-body-secondary">Anotações diárias</div>
+      </div>
+      <button id="btnInstall" class="btn btn-sm btn-outline-secondary d-none">Instalar</button>
+      <button id="btnExport" class="btn btn-sm btn-outline-secondary" title="Baixar cópia dos dados">Backup</button>
+      <label class="btn btn-sm btn-outline-secondary mb-0" title="Restaurar cópia dos dados">
+        Restaurar <input id="fileImport" type="file" accept="application/json" hidden>
+      </label>
+    </div>
+  </header>
+
+  <main class="container-xxl py-3 pb-5 mb-4">
+    <div class="row g-3">
+      <section id="sec-cal" class="col-lg-5">
+        <div class="cartao">
+          <div class="d-flex align-items-center justify-content-between mb-2">
+            <button id="btnPrev" class="btn btn-sm btn-outline-secondary" aria-label="Mês anterior">&lsaquo;</button>
+            <strong id="calTitulo" class="fs-6"></strong>
+            <button id="btnNext" class="btn btn-sm btn-outline-secondary" aria-label="Próximo mês">&rsaquo;</button>
+          </div>
+          <div id="calGrade" class="grade" role="grid"></div>
+          <button id="btnHoje" class="btn btn-sm btn-outline-secondary w-100 mt-2">Ir para hoje</button>
+        </div>
+
+        <div id="sec-resumo" class="cartao mt-3">
+          <div class="rotulo mb-2">Resumo do mês</div>
+          <div class="row g-2 text-center">
+            <div class="col-3"><div class="num num-ok" id="stOk">0</div><div class="small text-body-secondary">Verdes</div></div>
+            <div class="col-3"><div class="num num-wip" id="stWip">0</div><div class="small text-body-secondary">Amarelos</div></div>
+            <div class="col-3"><div class="num num-no" id="stNo">0</div><div class="small text-body-secondary">Vermelhos</div></div>
+            <div class="col-3"><div class="num" id="stRest">0</div><div class="small text-body-secondary">Descanso</div></div>
+          </div>
+          <div class="d-flex justify-content-between small mt-3">
+            <span>Fluxo médio: <strong id="stFlow">-</strong></span>
+            <span>Sequência: <strong id="stStreak">0</strong> dias</span>
+          </div>
+          <div class="legenda small text-body-secondary mt-2">
+            <span class="sw s-ok">✓</span> feito
+            <span class="sw s-wip">…</span> em andamento
+            <span class="sw s-no">×</span> não fez
+            <span class="sw s-rest">–</span> descanso
+          </div>
+          <button id="btnSemana" class="btn btn-sm btn-outline-secondary w-100 mt-3">Ver últimos 7 dias</button>
+          <div id="semanaBox" class="mt-3 d-none"></div>
+        </div>
+      </section>
+
+      <section id="sec-dia" class="col-lg-7">
+        <div class="cartao">
+          <div class="d-flex align-items-start justify-content-between gap-2 mb-3">
+            <div>
+              <h2 id="diaTitulo" class="h5 mb-1"></h2>
+              <span id="diaBadge" class="badge"></span>
+            </div>
+            <span id="salvoEstado" class="small text-body-secondary"></span>
+          </div>
+
+          <label for="fTexto" class="rotulo">O que fiz hoje</label>
+          <textarea id="fTexto" class="form-control mb-3" rows="6"
+            placeholder="Matéria estudada, quantidade de questões, páginas lidas"></textarea>
+
+          <div class="row g-3 mb-3">
+            <div class="col-sm-5">
+              <div class="rotulo">Tempo estudado</div>
+              <div class="input-group">
+                <input id="fHoras" type="number" min="0" max="24" class="form-control" aria-label="Horas">
+                <span class="input-group-text">h</span>
+                <input id="fMin" type="number" min="0" max="59" class="form-control" aria-label="Minutos">
+                <span class="input-group-text">min</span>
+              </div>
+            </div>
+            <div class="col-sm-7">
+              <div class="rotulo">Como foi o fluxo</div>
+              <div id="fluxo" class="btn-group w-100" role="group" aria-label="Fluxo do dia">
+                <button type="button" class="btn btn-outline-secondary btn-sm" data-f="1">Travado</button>
+                <button type="button" class="btn btn-outline-secondary btn-sm" data-f="2">Fraco</button>
+                <button type="button" class="btn btn-outline-secondary btn-sm" data-f="3">Ok</button>
+                <button type="button" class="btn btn-outline-secondary btn-sm" data-f="4">Bom</button>
+                <button type="button" class="btn btn-outline-secondary btn-sm" data-f="5">Ótimo</button>
+              </div>
+            </div>
+          </div>
+
+          <hr>
+          <div class="rotulo mb-2">Análise do fim do dia</div>
+          <div class="row g-2">
+            <div class="col-md-4">
+              <label for="fRendeu" class="small text-body-secondary">O que rendeu</label>
+              <textarea id="fRendeu" class="form-control" rows="4"></textarea>
+            </div>
+            <div class="col-md-4">
+              <label for="fTravou" class="small text-body-secondary">O que travou</label>
+              <textarea id="fTravou" class="form-control" rows="4"></textarea>
+            </div>
+            <div class="col-md-4">
+              <label for="fAmanha" class="small text-body-secondary">Amanhã</label>
+              <textarea id="fAmanha" class="form-control" rows="4"></textarea>
+            </div>
+          </div>
+
+          <div class="d-flex flex-wrap gap-2 justify-content-end mt-3">
+            <button id="btnDescanso" class="btn btn-outline-secondary">Marcar descanso</button>
+            <button id="btnFechar" class="btn btn-success">Fechar o dia</button>
+          </div>
+          <div id="aviso" class="small text-danger mt-2 text-end" role="alert"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <nav class="barra d-lg-none" aria-label="Seções">
+    <a href="#sec-cal">Calendário</a>
+    <a href="#sec-dia">Folha do dia</a>
+    <a href="#sec-resumo">Resumo</a>
+  </nav>
+
+  <script src="js/db.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
