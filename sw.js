@@ -1,9 +1,9 @@
-const CACHE = 'diario-estudos-mobile-v1';
+const CACHE = 'diariodoconcurseiro-mobile-v1-2';
 const SHELL = [
   './', './index.html', './manifest.json',
   './css/style.css', './js/db.js', './js/app.js',
   'https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css',
-  './icons/icon-192.png', './icons/icon-512.png'
+  './icon-192.png', './icon-512.png', './icon-maskable-512.png'
 ];
 
 self.addEventListener('install', (e) => {
