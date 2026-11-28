@@ -18,6 +18,7 @@
   let mes = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
   let sel = hoje();
   let timer = null;
+  let inicioCache; // primeiro dia com registro (undefined = precisa recalcular)
   let pendente = false;
   let vista = 'diario';
   let periodo = 7;
@@ -26,12 +27,25 @@
   const obter = (ds) => cache[ds] || vazio(ds);
   const temConteudo = (e) => !!(e.text.trim() || e.min > 0 || e.flow > 0 || e.rendeu.trim() || e.travou.trim() || e.amanha.trim());
 
+  // Primeiro dia em que o app foi usado: dias anteriores a ele não contam como "não fez".
+  function primeiroDia() {
+    if (inicioCache === undefined) {
+      const ks = Object.keys(cache).filter((k) => {
+        const e = cache[k];
+        return temConteudo(e) || e.rest || e.closed;
+      }).sort();
+      inicioCache = ks.length ? ks[0] : null;
+    }
+    return inicioCache;
+  }
+
   function status(ds, e) {
     e = e || obter(ds);
     if (e.rest) return 'rest';
     if (e.closed) return 'ok';
     if (temConteudo(e)) return 'wip';
-    if (ds < hoje()) return 'no';
+    const ini = primeiroDia();
+    if (ds < hoje() && ini && ds >= ini) return 'no';
     return '';
   }
 
@@ -116,6 +130,7 @@
 
   function gravar(e) {
     pendente = false;
+    inicioCache = undefined;
     cache[e.date] = e;
     return DB.salvar(e).then(() => {
       $('#salvoEstado').textContent = 'Salvo';
@@ -261,6 +276,7 @@
       const lista = Array.isArray(dados) ? dados : dados.dias;
       if (!Array.isArray(lista)) throw new Error('formato');
       const validos = lista.filter((e) => e && /^\d{4}-\d{2}-\d{2}$/.test(e.date)).map((e) => Object.assign(vazio(e.date), e));
+      inicioCache = undefined;
       return Promise.all(validos.map((e) => { cache[e.date] = e; return DB.salvar(e); })).then(() => {
         desenharFolha();
         atualizarTudo();

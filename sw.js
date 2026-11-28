@@ -1,4 +1,4 @@
-const CACHE = 'diariodoconcurseiro-mobile-v1-5';
+const CACHE = 'diariodoconcurseiro-mobile-v1-6';
 const CDN = 'https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css';
 const SHELL = [
   './', './index.html', './manifest.json',

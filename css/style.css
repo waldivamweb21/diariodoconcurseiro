@@ -39,6 +39,9 @@ body { padding-top: env(safe-area-inset-top); background: var(--bs-tertiary-bg);
 .sw.s-no { background: var(--no-bg); color: var(--no-fg); }
 .sw.s-rest { background: var(--rest-bg); color: var(--rest-fg); }
 .legenda .sw:first-child { margin-left: 0; }
+.legenda { display: grid; grid-template-columns: 1fr 1fr; gap: .35rem .75rem; }
+.legenda > span { white-space: nowrap; }
+.legenda .sw { margin: 0 6px 0 0; }
 
 .num { font-size: 1.5rem; font-weight: 500; line-height: 1.2; }
 .num-ok { color: var(--ok-fg); } .num-wip { color: var(--wip-fg); } .num-no { color: var(--no-fg); }
@@ -123,3 +126,18 @@ body[data-view="dashboard"] .barra { display: none !important; }
 .seg.s-sem { background: var(--bs-border-color); }
 .sw.s-sem { background: var(--bs-secondary-bg); color: var(--bs-secondary-color); }
 .semana-item p { white-space: pre-wrap; }
+
+/* Botões de contorno com contraste bom nos dois temas */
+.btn-outline-secondary {
+  color: var(--bs-btn-color);
+  --bs-btn-color: var(--bs-body-color);
+  --bs-btn-border-color: var(--bs-border-color);
+  --bs-btn-hover-color: var(--bs-body-color);
+  --bs-btn-hover-bg: var(--bs-secondary-bg);
+  --bs-btn-hover-border-color: var(--bs-border-color);
+  --bs-btn-active-color: var(--bs-body-color);
+  --bs-btn-active-bg: var(--bs-secondary-bg);
+  --bs-btn-active-border-color: var(--bs-border-color);
+  --bs-btn-disabled-color: var(--bs-secondary-color);
+  --bs-btn-disabled-border-color: var(--bs-border-color);
+}

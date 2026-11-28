@@ -12,7 +12,7 @@ Um diário de estudos para anotar o que você fez em cada dia e analisar, no fim
   |---|---|---|
   | Verde | ✓ | Dia fechado com o botão "Fechar o dia" |
   | Amarelo | … | Tem anotação, mas o dia ainda não foi fechado |
-  | Vermelho | × | Dia passado sem nenhuma anotação |
+  | Vermelho | × | Dia passado sem nenhuma anotação, a partir do primeiro dia em que você usou o app |
   | Cinza | – | Dia de descanso (não quebra a sequência) |
 
   Dias futuros ficam sem cor. Dias passados podem ser preenchidos a qualquer momento.
@@ -47,7 +47,7 @@ As anotações ficam **somente no aparelho** em que você escreveu (no navegador
 
 ### Atualizar depois
 
-Ao mudar qualquer arquivo, troque o nome da versão na primeira linha do `sw.js` (por exemplo, de `diariodoconcurseiro-mobile-v1-5` para `diariodoconcurseiro-mobile-v1-6`). Sem isso, o celular continua mostrando a versão antiga guardada no cache.
+Ao mudar qualquer arquivo, troque o nome da versão na primeira linha do `sw.js` (por exemplo, de `diariodoconcurseiro-mobile-v1-6` para `diariodoconcurseiro-mobile-v1-7`). Sem isso, o celular continua mostrando a versão antiga guardada no cache.
 
 ## Arquivos do projeto
 
